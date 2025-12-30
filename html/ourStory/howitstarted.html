@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year!</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/style.css">
+        <style>
+            .hero { background-image: url('../../images/star3.png'); background-size: cover; background-position: center; display:flex; align-items:center; justify-content:center; text-align:center; min-height:40vh; }
+            .hero-content { padding: 2rem; }
+            .hero .hero-content, .hero .hero-content h1, .hero .hero-content p { color: #000000; }
+            .main-nav { background-color: #0b3d91; }
+            .main-nav .nav-link, .main-nav .navbar-brand { color: #fff !important; }
+        </style>
+</head>
+<body>
+    <header class="site-header">
+                <nav class="navbar navbar-expand-lg main-nav navbar-dark">
+      <div class="container">
+        <a class="navbar-brand" href="../../index.html">Home</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="../../index.html#our-story">Story</a></li>
+            <li class="nav-item"><a class="nav-link" href="/happyNewYear/html/memories.html">Memories</a></li>
+            <li class="nav-item"><a class="nav-link" href="/happyNewYear/html/message.html">Letters</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    </header>
+    
+    <main>
+        <section class="about">
+        <div class="container">
+            <h2>Our Story: How It Started</h2>
+            <p> I already said it before and I'll say it again. Our story is the greatest plot twist that has ever happened to me this year. Having you in my life was unexpected but at the same time the greatest blessing I have this year. ‎ ‎We both know how it started. On your point of view, you were the one always initiating the message, always asking questions—some are deep and some are just random stuffs. At first I was confused as to why would you ask those things lalo na some are too personal and you don't seem to be someone who gives a fuck about those stuffs. But then I didn't take it against you, waray ko bis ano na issue and I just went along with it as long as limited la tak nababaton haim mga questions and at the same time magaan man gihap nak pakiramdam haim asya go lang nang go tak pag sagot haim questions. It actually came to a point when I thought na baka gusto mo lang talaga hin sangkay asya gusto mo makig istorya haak so I was like, okay maupay ini kay magkakamayda nanaman ak bago na close friend. ‎ ‎
+
+As the time went by, your questions are getting more and more personal. I still remember the time when I was already convinced you like me, it was one night while I'm in a van on the way home when you asked me how was my mother. I find that question super random like why would you care? But then I was so touched ewan kung bakit but I find it really so thoughtful of you to ask about her. That also became a turning point kung saan I slowly let down my walls with you, it made me feel like it's okay to open up to you. Then, ayunnn patuloy la gihap nat pag uusap hanggang nasanay na talaga ak na always ka nakakausap, at the same time adi la gihap haak isip na panandalian la ini, na one day dire kana machat tapos you would leave me confused ha mga bagay bagay just like kun ano it hinimo hit iba. So I just treasured the moments and waited until the time when you finally decided to stop. ‎ ‎ ‎
+</p>
+        </div>
+        </section>
+                <div class="container my-3">
+                    <div class="d-flex justify-content-between">
+                        <a href="littleglances.html" class="btn btn-outline-primary btn-rect">Previous</a>
+                        <a href="confession.html" class="btn btn-primary btn-rect">Next</a>
+                    </div>
+                </div>
+    </main>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <footer class="bg-dark text-white mt-5">
+        <div class="container py-5">
+            <div class="row align-items-center">
+                <div class="col-12 col-md-5 mb-4 mb-md-0">
+                    <h4 class="mb-2">Stay in the loop</h4>
+                    <p class="small">Join our little newsletter for tiny loving notes and updates — no spam, only warm thoughts.</p>
+                    <ul class="list-unstyled small">
+                        <li><a href="#" class="text-white">Contact</a></li>
+                        <li><a href="../landingpage.html#our-story" class="text-white">Our Story</a></li>
+                        <li><a href="../message.html" class="text-white">Message</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-12 col-md-7">
+                    <div class="card bg-light rounded-3 shadow-sm p-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="flex-grow-1">
+                                <label for="newsletterEmail" class="form-label mb-1">Creative Newsletter</label>
+                                <input id="newsletterEmail" type="email" class="form-control" placeholder="your@email.com">
+                                <div class="form-text">A tiny love letter in your inbox once a month.</div>
+                            </div>
+                            <div>
+                                <button id="subscribeBtn" class="btn btn-primary btn-rect">Subscribe</button>
+                            </div>
+                        </div>
+                        <div id="subscribeMsg" class="mt-2 small text-success" style="display:none;">Thanks — you're on the list 💌</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-12 text-center small text-muted">© <span id="year">2025</span> Love Notes — Made with care</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function(){
+            document.getElementById('subscribeBtn').addEventListener('click', function(){
+                var email = document.getElementById('newsletterEmail').value.trim();
+                if(!email) return alert('Please enter an email');
+                document.getElementById('subscribeMsg').style.display = 'block';
+                document.getElementById('newsletterEmail').value = '';
+            });
+            document.getElementById('year').textContent = new Date().getFullYear();
+        })();
+    </script>
+</body>
+</html>

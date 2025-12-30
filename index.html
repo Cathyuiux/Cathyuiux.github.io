@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Year End Web</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+
+    .hero {
+  height: 100vh;
+  background-image: url("images/HeroBG.png");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 4rem;
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+.hero-content {
+  text-align: left;
+  color: white;
+  max-width: 900px;
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding-left: 1.5rem;
+    justify-content: center;
+  }
+  .hero-content {
+    text-align: center;
+  }
+}
+
+    .btn-rect { border-radius: 8px; }
+    .main-nav { background-color: #0b3d91; }
+    .main-nav .nav-link, .main-nav .navbar-brand { color: #fff !important; }
+    /* Navigation hover / focus styles */
+    .main-nav .nav-link {
+      transition: color .18s ease, transform .12s ease, background-color .12s ease;
+      border-radius: .375rem;
+      padding: .25rem .5rem;
+    }
+    .main-nav .nav-link:hover, .main-nav .nav-link:focus {
+      color: #ffd166 !important;
+      background-color: rgba(255,255,255,0.06);
+      transform: translateY(-2px);
+      text-decoration: none;
+      outline: none;
+    }
+    .main-nav .nav-link:active, .main-nav .nav-link.active {
+      color: #ffb703 !important;
+      transform: translateY(-1px);
+    }
+    .main-nav .navbar-brand {
+      transition: color .18s ease, transform .12s ease;
+      padding: .15rem .25rem;
+    }
+    .main-nav .navbar-brand:hover, .main-nav .navbar-brand:focus { color: #ffd166 !important; transform: translateY(-2px); }
+    .hero { display:flex; align-items:center; justify-content:flex-start; text-align:left; min-height:60vh; padding-left:2rem; }
+    .hero-content { padding: 2rem; max-width: 900px; }
+    @media (max-width: 767px) {
+      .hero { justify-content:center; text-align:center; padding-left:0; }
+      .hero-content { max-width: none; }
+    }
+    .hero-content h1 { font-family: 'Trattatello', fantasy; }
+    .story-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; scroll-snap-type: x mandatory; }
+    .story-scroll .card { min-width: 18rem; flex: 0 0 auto; scroll-snap-align: start; }
+    .card-img-top { height: 200px; object-fit: cover; }
+    .memories .carousel-inner { border-radius: 12px; overflow: hidden; }
+    .memories .carousel-item img { height: 480px; object-fit: cover; display: block; }
+    @media (max-width: 767px) {
+      .memories .carousel-item img { height: 260px; }
+    }
+    /* Removed .about background so 'Why I made this' is plain */
+    .our-story { background-image: url('images/StarBG.jpg'); background-size: cover; background-position: center; }
+    .our-story .container { background: rgba(215, 247, 255, 0.85); border-radius: .5rem; padding: 1rem; }
+    /* Background music widget styles (compact player) */
+    .bg-music-widget {
+      position: fixed;
+      right: 12px;
+      left: auto;
+      bottom: 12px;
+      z-index: 1050;
+      width: 260px;
+      background: rgba(20,20,20,0.95);
+      color: #fff;
+      padding: 8px 60px 8px 10px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.28);
+    }
+    .bg-music-widget .album {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      overflow: hidden;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.45);
+      border: 3px solid rgba(0,0,0,0.2);
+      background: #222;
+    }
+    .bg-music-widget .album img{ width:100%; height:100%; object-fit:cover; display:block; }
+    .bg-music-widget .controls { display:flex; align-items:center; gap:12px; margin-left:6px; }
+    .bg-music-widget .control-btn { background: transparent; border: none; color: #fff; font-size: 15px; width:28px; height:28px; display:inline-flex; align-items:center; justify-content:center; border-radius:6px; }
+    .bg-music-widget .control-btn:hover{ background: rgba(255,255,255,0.03); }
+    .bg-music-widget .play-btn{ font-size:16px; width:34px; height:34px; }
+    .bg-music-widget .title { font-weight:600; font-size:0.85rem; }
+    .bg-music-widget .artist { font-size:0.7rem; color: rgba(255,255,255,0.75); }
+    @media (max-width:480px){ .bg-music-widget{ width: 220px; padding-right:56px; right: 10px; bottom: 10px; } }
+    /* Make modal backdrop light instead of dark */
+    .modal-backdrop.show {
+      background-color: rgba(255,255,255,0.95) !important;
+    }
+    /* Ensure the letter modal content is white and text is black */
+    #letterModal .modal-content {
+      background-color: #ffffff !important;
+      color: #000000 !important;
+    }
+    #letterModal .modal-header,
+    #letterModal .modal-body,
+    #letterModal .modal-footer {
+      background-color: #ffffff !important;
+      color: #000000 !important;
+    }
+    #letterModal .modal-title { color: #000000 !important; }
+    #letterModal .btn-close { filter: none !important; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg main-nav navbar-dark">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">Home</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="#our-story">Story</a></li>
+            <li class="nav-item"><a class="nav-link" href="/happyNewYear/html/memories.html">Memories</a></li>
+            <li class="nav-item"><a class="nav-link" href="/happyNewYear/html/message.html">Letters</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-content">
+        <h1>For the love of my life</h1>
+        <p>This website exists because you exist in my life.</p>
+        <a href="#start" class="btn btn-primary btn-rect">Get started</a>
+      </div>
+    </section>
+  </header>
+
+  <!-- Background music widget (compact player with album art + controls) -->
+  <div id="bgMusicWidget" class="bg-music-widget" aria-live="polite">
+    <audio id="bgMusic" src="music/MaybeTheNight.mp3" preload="metadata"></audio>
+    <div class="album"><img src="images/mylove.png" alt="album art"></div>
+
+    <div class="d-flex flex-column flex-grow-1">
+      <div class="d-flex align-items-center justify-content-between">
+        <div>
+          <div class="title">Ben&Ben - Maybe The Night</div>
+          <div class="artist">Ben&Ben</div>
+        </div>
+        <div class="controls">
+          <button id="bgPrev" class="control-btn" title="Previous">⏮</button>
+          <button id="bgPlayBtn" class="control-btn play-btn" aria-pressed="false">▶</button>
+          <button id="bgNext" class="control-btn" title="Next">⏭</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section id="start" class="about py-5">
+      <div class="container">
+        <h2>Why I made this</h2>
+        <p>Hello, love! I made this website as a way of saying thank you and showing you that I see it all—your efforts and your love for me, every little thing you do makes my heart melt and fall into your embrace. I want to create something that you could come back to and remind you how much I love you and how thankful I am that you're in my life. Enjoy scrolling, babes!</p>
+      </div>
+    </section>
+
+    <section id="memories" class="memories py-5">
+      <div class="container">
+        <h2 class="mb-4">Memories</h2>
+        <p class="lead">Here's some of our captured memories! </p>
+
+        <div id="memoriesCarousel" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#memoriesCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#memoriesCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#memoriesCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+            <button type="button" data-bs-target="#memoriesCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+            <button type="button" data-bs-target="#memoriesCarousel" data-bs-slide-to="4" aria-label="Slide 5"></button>
+            <button type="button" data-bs-target="#memoriesCarousel" data-bs-slide-to="5" aria-label="Slide 6"></button>
+            <button type="button" data-bs-target="#memoriesCarousel" data-bs-slide-to="6" aria-label="Slide 7"></button>
+            <button type="button" data-bs-target="#memoriesCarousel" data-bs-slide-to="7" aria-label="Slide 8"></button>
+            <button type="button" data-bs-target="#memoriesCarousel" data-bs-slide-to="8" aria-label="Slide 9"></button>
+            <button type="button" data-bs-target="#memoriesCarousel" data-bs-slide-to="9" aria-label="Slide 10"></button>
+            <button type="button" data-bs-target="#memoriesCarousel" data-bs-slide-to="10" aria-label="Slide 11"></button>
+            <button type="button" data-bs-target="#memoriesCarousel" data-bs-slide-to="11" aria-label="Slide 12"></button>
+          </div>
+
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <img src="images/rainyszn.png" class="d-block w-100" alt="A Quiet Evening">
+              <div class="carousel-caption d-none d-md-block">
+                <h5>Rainy walk after PE class</h5>
+                <p>This was the time na panay parinig tim mga friends na waray ka payong asya di ko na natiis sinama na kita.</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="images/firstdate.png" class="d-block w-100" alt="First Trip">
+              <div class="carousel-caption d-none d-md-block">
+                <h5>First Official Data</h5>
+                <p>We had several times na magkasama pero I think this was our first official date, an medjo gin plan talaga.</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="images/birthday.png" class="d-block w-100" alt="Birthday">
+              <div class="carousel-caption d-none d-md-block">
+                <h5>Birthday</h5>
+                <p>I'm glad to be with you on my special day, love.</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="images/hmm.png" class="d-block w-100" alt="Moment">
+              <div class="carousel-caption d-none d-md-block">
+                <h5>Random Snap</h5>
+                <p>Wala sinama ko lang 'to.</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="images/holdinghands.png" class="d-block w-100" alt="Holding Hands">
+              <div class="carousel-caption d-none d-md-block">
+                <h5>Holding Hands</h5>
+                <p>Hehehehe one of my favorite pag mag upod kita.</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="images/flowercrown.png" class="d-block w-100" alt="Flower Crown">
+              <div class="carousel-caption d-none d-md-block">
+                <h5>Flower Crown</h5>
+                <p>The day you made a flower crown ngan ring hehehe.</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="images/alamsna.png" class="d-block w-100" alt="Alamsna">
+              <div class="carousel-caption d-none d-md-block">
+                <h5>Moments before our first kiss</h5>
+                <p>Picture muna bago mag kiss mamaya.</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="images/archade.png" class="d-block w-100" alt="Arcade">
+              <div class="carousel-caption d-none d-md-block">
+                <h5>Arcade</h5>
+                <p>Cute natin.</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="images/randomsnap.png" class="d-block w-100" alt="Random Snap">
+              <div class="carousel-caption d-none d-md-block">
+                <h5>Random Snap 2</h5>
+                <p>Wala sinali ko lang.</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="images/mylove.png" class="d-block w-100" alt="My Love">
+              <div class="carousel-caption d-none d-md-block">
+                <h5>My Love</h5>
+                <p>Smile ka jan nakk.</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="images/sulyap.png" class="d-block w-100" alt="Sulyap">
+              <div class="carousel-caption d-none d-md-block">
+                <h5>Sulyap</h5>
+                <p>Saan tingin mo, love?.</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="images/sisig.png" class="d-block w-100" alt="Sisig">
+              <div class="carousel-caption d-none d-md-block">
+                <h5>Sisig </h5>
+                <p>Sarap.</p>
+              </div>
+            </div>
+          </div>
+
+          <button class="carousel-control-prev" type="button" data-bs-target="#memoriesCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#memoriesCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="our-story" class="our-story py-5">
+      <div class="container">
+        <h2 class="mb-4">Our Story</h2>
+        <div class="d-flex story-scroll gap-3 py-2">
+          <div class="card h-100">
+            <img src="images/sulyap.png" class="card-img-top" alt="Sulyap">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Little Glances</h5>
+              <p class="card-text">Our story started with your quiet glances...</p>
+              <a href="html/ourStory/littleglances.html" class="btn btn-secondary btn-rect mt-auto">See More</a>
+            </div>
+          </div>
+
+          <div class="card h-100">
+            <img src="images/rainyszn.png" class="card-img-top" alt="rainyszn">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">How It Started</h5>
+              <p class="card-text">I already said it before and I'll...</p>
+              <a href="html/ourStory/howitstarted.html" class="btn btn-secondary btn-rect mt-auto">See More</a>
+            </div>
+          </div>
+
+          <div class="card h-100">
+            <img src="images/mylove.png" class="card-img-top" alt="My Love">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">The Confession</h5>
+              <p class="card-text"> I appreciate how you were clear...</p>
+              <a href="html/ourStory/confession.html" class="btn btn-secondary btn-rect mt-auto">See More</a>
+            </div>
+          </div>
+
+          <div class="card h-100">
+            <img src="images/alamsna.png" class="card-img-top" alt="Alamsna">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">It's Official!</h5>
+              <p class="card-text">It was November 28, 2025 around 9pm...</p>
+              <a href="html/ourStory/official.html" class="btn btn-secondary btn-rect mt-auto">See More</a>
+            </div>
+          </div>
+
+          <div class="card h-100">
+            <img src="images/archade.png" class="card-img-top" alt="Arcade">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Present..</h5>
+              <p class="card-text">Both our hearts are happily enjoying...</p>
+              <a href="html/ourStory/present.html" class="btn btn-secondary btn-rect mt-auto">See More</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="letter" class="letter py-5">
+      <div class="container text-center">
+        <h2>You got a letter!</h2>
+        <p>Open the envelope to see what's inside! Sana di ka pa kinapoy pag binasa.</p>
+
+        <div class="letter-content mt-4">
+          <img id="openLetterBtn" src="images/letterlogo.png" alt="Letter" role="button" tabindex="0" class="img-fluid letter-img rounded shadow-sm" style="cursor:pointer;">
+        </div>
+      </div>
+
+      <!-- Modal to display the full letter -->
+      <div class="modal fade" id="letterModal" tabindex="-1" aria-labelledby="letterModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="letterModalLabel">A Letter For You</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-0">
+              <img src="images/lettercontent.png" alt="Full Letter" class="img-fluid w-100">
+            </div>
+          </div>
+        </div>
+      </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <footer class="bg-dark text-white mt-5">
+    <div class="container py-5">
+      <div class="row align-items-center">
+        <div class="col-12 col-md-5 mb-4 mb-md-0">
+          <h4 class="mb-2">Stay in the loop</h4>
+          <p class="small">Join our little newsletter for tiny loving notes and updates — no spam, only warm thoughts.</p>
+          <ul class="list-unstyled small">
+            <li><a href="https://www.facebook.com/c.for.ca.th" class="text-white">Contact</a></li>
+            <li><a href="#our-story" class="text-white">Our Story</a></li>
+            <li><a href="html/message.html" class="text-white">Letters</a></li>
+          </ul>
+        </div>
+
+        <div class="col-12 col-md-7">
+          <div class="card bg-light rounded-3 shadow-sm p-3">
+            <div class="d-flex align-items-center gap-3">
+              <div class="flex-grow-1">
+                <label for="newsletterEmail" class="form-label mb-1">Creative Newsletter</label>
+                <input id="newsletterEmail" type="email" class="form-control" placeholder="wag mo na to pansinin beh">
+                <div class="form-text">A tiny love letter in your inbox once a month.</div>
+              </div>
+              <div>
+                <button id="subscribeBtn" class="btn btn-primary btn-rect">Subscribe</button>
+              </div>
+            </div>
+            <div id="subscribeMsg" class="mt-2 small text-success" style="display:none;">Thanks — you're on the list 💌</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mt-4">
+        <div class="col-12 text-center small text-muted">© <span id="year">2025</span> Love Notes — Made with care</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      var subscribeBtn = document.getElementById('subscribeBtn');
+      if(subscribeBtn){
+        subscribeBtn.addEventListener('click', function(){
+          var email = document.getElementById('newsletterEmail').value.trim();
+          if(!email) return alert('Please enter an email');
+          // simulate subscribe
+          document.getElementById('subscribeMsg').style.display = 'block';
+          document.getElementById('newsletterEmail').value = '';
+        });
+      }
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      var openLetterBtn = document.getElementById('openLetterBtn');
+      if(openLetterBtn && typeof bootstrap !== 'undefined'){
+        var openLetterHandler = function(){
+          var modalEl = document.getElementById('letterModal');
+          if(modalEl){
+            var modal = new bootstrap.Modal(modalEl);
+            modal.show();
+          }
+        };
+        openLetterBtn.addEventListener('click', openLetterHandler);
+        openLetterBtn.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLetterHandler(); } });
+      }
+      // Background music playlist logic (compact player)
+      (function(){
+        var player = document.getElementById('bgMusicWidget');
+        if(!player) return;
+        var audio = document.getElementById('bgMusic');
+        var playBtn = document.getElementById('bgPlayBtn');
+        var prevBtn = document.getElementById('bgPrev');
+        var nextBtn = document.getElementById('bgNext');
+        var albumImg = player.querySelector('.album img');
+        var titleEl = player.querySelector('.title');
+        var artistEl = player.querySelector('.artist');
+        if(!audio || !playBtn) return;
+
+        var tracks = [
+          { file: 'LoveSongs.mp3', title: 'LoveSongs', artist: 'Kaash Paige', art: 'images/lovesong.png' },
+          { file: 'MaybeTheNight.mp3', title: 'Maybe The Night', artist: 'Ben&Ben', art: 'images/maybethenight.png' },
+          { file: 'Timeless.mp3', title: 'Timeless', artist: 'Taylor Swift', art: 'images/timeless.png' }
+        ];
+        var basePath = 'music/';
+
+        // restore saved index (default to 1 -> MaybeTheNight if available)
+        var savedIndex = parseInt(localStorage.getItem('bgMusicTrack') || '1', 10);
+        if(isNaN(savedIndex) || savedIndex < 0 || savedIndex >= tracks.length) savedIndex = 1;
+        var current = savedIndex;
+
+        function loadTrack(i, autoplay){
+          current = i;
+          var t = tracks[i];
+          audio.src = basePath + t.file;
+          if(titleEl) titleEl.textContent = t.title || t.file;
+          if(artistEl) artistEl.textContent = t.artist || '';
+          if(albumImg && t.art){ albumImg.src = t.art; albumImg.alt = t.title || 'album'; }
+          try{ localStorage.setItem('bgMusicTrack', i); }catch(e){}
+          audio.load();
+          if(autoplay){
+            audio.play().then(function(){ playBtn.textContent = '⏸'; playBtn.setAttribute('aria-pressed','true'); }).catch(function(){});
+          } else {
+            playBtn.textContent = audio.paused ? '▶' : '⏸';
+          }
+        }
+
+        // restore volume
+        try{ var savedVol = parseFloat(localStorage.getItem('bgMusicVolume')); if(!isNaN(savedVol)) audio.volume = savedVol; }catch(e){}
+
+        // initial load
+        loadTrack(current, false);
+
+        // restore play state
+        try{ if(localStorage.getItem('bgMusicPlaying') === '1'){ audio.play().then(function(){ playBtn.textContent = '⏸'; }).catch(function(){}); } }catch(e){}
+
+        playBtn.addEventListener('click', function(){
+          if(audio.paused){
+            audio.play().then(function(){ playBtn.textContent = '⏸'; playBtn.setAttribute('aria-pressed','true'); localStorage.setItem('bgMusicPlaying','1'); }).catch(function(){});
+          } else {
+            audio.pause();
+            playBtn.textContent = '▶';
+            playBtn.setAttribute('aria-pressed','false');
+            localStorage.setItem('bgMusicPlaying','0');
+          }
+        });
+
+        if(prevBtn){ prevBtn.addEventListener('click', function(){ var wasPlaying = !audio.paused; var idx = (current - 1 + tracks.length) % tracks.length; loadTrack(idx, wasPlaying); }); }
+        if(nextBtn){ nextBtn.addEventListener('click', function(){ var wasPlaying = !audio.paused; var idx = (current + 1) % tracks.length; loadTrack(idx, wasPlaying); }); }
+
+        audio.addEventListener('ended', function(){ var idx = (current + 1) % tracks.length; loadTrack(idx, true); });
+      })();
+    })();
+  </script>
+</body>
+</html>

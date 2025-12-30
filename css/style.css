@@ -1,0 +1,125 @@
+.hero {
+  height: 100vh;
+  background-image: url("../images/HeroBG.jpg");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 4rem;
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+.hero-content {
+  text-align: left;
+  color: white;
+  max-width: 900px;
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding-left: 1.5rem;
+    justify-content: center;
+  }
+  .hero-content {
+    text-align: center;
+  }
+}
+
+.about {
+  background-color: transparent;
+  color: #17202a;
+  padding: 4rem 2rem;
+}
+.about .container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+.about h2 {
+  margin: 0 0 1rem 0;
+  font-size: 1.75rem;
+}
+.about p {
+  line-height: 1.6;
+  font-size: 1rem;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 600px) {
+  .about {
+    padding: 2rem 1rem;
+  }
+  .about h2 {
+    font-size: 1.4rem;
+    text-align: center;
+  }
+  .about p {
+    text-align: center;
+  }
+}
+
+/* Highlights section background */
+#highlights {
+  background-image: url("../images/star2.png");
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+}
+
+@media (max-width: 600px) {
+  #highlights { background-position: center; }
+}
+
+/* Letter section styles */
+.letter {
+  background-color: #fff8f3;
+  color: #17202a;
+  background-image: url("../images/border.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.letter .container {
+  max-width: 900px;
+}
+.letter-img {
+  max-width: 480px;
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+.letter .btn-rect { border-radius: 8px; }
+
+@media (max-width: 600px) {
+  .letter-img { max-width: 320px; }
+}
+
+/* Masonry / Pinterest-style photos */
+.masonry {
+  column-count: 3;
+  column-gap: 1rem;
+}
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  transition: transform .2s ease;
+}
+.masonry-item img { display: block; width: 100%; height: auto; }
+.masonry-item:hover { transform: translateY(-4px) scale(1.01); }
+
+@media (max-width: 992px) {
+  .masonry { column-count: 2; }
+}
+@media (max-width: 576px) {
+  .masonry { column-count: 1; }
+}
+
+/* subtle overlay for modal (to make white images readable) */
+.modal-content { background: rgba(0,0,0,0.65); }
+
+/* Moments cards tweaks */
+.moments .card-img-top, #moments .card-img-top { height: 220px; object-fit: cover; }
+@media (max-width: 576px) { #moments .card-img-top { height: 160px; } }
